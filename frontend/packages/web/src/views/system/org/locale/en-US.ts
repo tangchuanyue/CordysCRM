@@ -4,6 +4,7 @@ export default {
   'org.deleteExistUserDepartment':
     'Under the current department staff, temporarily unable to delete, please delete again after transfer',
   'org.deleteDepartmentContent': 'After deletion, need to add again',
+  'org.deleteDepartmentFailed': 'Failed to delete department, please check if there are still employees in the department',
   'org.ok': 'OK',
   'org.selectHeadPlaceholder': 'Please select a department head',
   'org.setupSuccess': 'Set successfully',

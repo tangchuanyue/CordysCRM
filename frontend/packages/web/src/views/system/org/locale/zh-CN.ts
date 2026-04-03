@@ -3,6 +3,7 @@ export default {
   'org.setDepartmentHead': '设置部门负责人',
   'org.deleteExistUserDepartment': '当前部门下有员工，暂无法删除，请转移后再删除',
   'org.deleteDepartmentContent': '删除后，需重新添加',
+  'org.deleteDepartmentFailed': '部门删除失败，请检查部门下是否还有员工',
   'org.ok': '好的',
   'org.selectHeadPlaceholder': '请选择部门负责人',
   'org.setupSuccess': '设置成功',
