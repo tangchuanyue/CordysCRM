@@ -343,30 +343,38 @@
    */
   async function handleDelete(option: CrmTreeNodeData) {
     const offspringIds = [option.id, ...getSpringIds((option as CrmTreeNodeData).children)];
-    const isNotAllow = await checkDeleteDepartment(offspringIds);
-    openModal({
-      type: 'error',
-      title: t('common.deleteConfirmTitle', { name: characterLimit(option.name) }),
-      content: !isNotAllow ? t('org.deleteExistUserDepartment') : t('org.deleteDepartmentContent'),
-      positiveText: !isNotAllow ? t('org.ok') : t('common.confirm'),
-      negativeText: !isNotAllow ? '' : t('common.cancel'),
-      positiveButtonProps: {
-        type: !isNotAllow ? 'primary' : 'error',
-        size: 'medium',
-      },
-      onPositiveClick: async () => {
-        try {
-          if (isNotAllow) {
-            await deleteDepartment(offspringIds);
-            Message.success(t('common.deleteSuccess'));
+    try {
+      const isAllowDelete = await checkDeleteDepartment(offspringIds);
+      openModal({
+        type: 'error',
+        title: t('common.deleteConfirmTitle', { name: characterLimit(option.name) }),
+        content: !isAllowDelete ? t('org.deleteExistUserDepartment') : t('org.deleteDepartmentContent'),
+        positiveText: !isAllowDelete ? t('org.ok') : t('common.confirm'),
+        negativeText: !isAllowDelete ? '' : t('common.cancel'),
+        positiveButtonProps: {
+          type: !isAllowDelete ? 'primary' : 'error',
+          size: 'medium',
+        },
+        onPositiveClick: async () => {
+          try {
+            if (isAllowDelete) {
+              await deleteDepartment(offspringIds);
+              Message.success(t('common.deleteSuccess'));
+              initTree(true);
+            }
+          } catch (error) {
+            // eslint-disable-next-line no-console
+            console.log(error);
+            Message.error(error instanceof Error ? error.message : t('common.deleteFail'));
             initTree(true);
           }
-        } catch (error) {
-          // eslint-disable-next-line no-console
-          console.log(error);
-        }
-      },
-    });
+        },
+      });
+    } catch (error) {
+      // eslint-disable-next-line no-console
+      console.log(error);
+      Message.error(error instanceof Error ? error.message : t('common.deleteFailed'));
+    }
   }
 
   function handleFolderMoreSelect(item: ActionsItem, option: CrmTreeNodeData) {
